@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout title="Projects — Duyanh Dang">
+  <section class="space-y-8">
+    <div class="space-y-2">
+      <h1 class="text-3xl font-bold tracking-tight">Projects</h1>
+      <p class="text-zinc-600 dark:text-zinc-400">
+        A selection of things I've built.
+      </p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      {projects.map((project) => (
+        <article class="flex flex-col justify-between rounded-lg border border-zinc-200 p-6 dark:border-zinc-800">
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold">{project.data.title}</h2>
+            <p class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {project.data.description}
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              {project.data.tags.map((tag) => (
+                <span class="rounded bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-5 flex items-center gap-4 text-sm font-medium">
+            {project.data.repoUrl && (
+              <a
+                href={project.data.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline underline-offset-4 hover:opacity-75"
+              >
+                Source
+              </a>
+            )}
+            {project.data.liveUrl && (
+              <a
+                href={project.data.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline underline-offset-4 hover:opacity-75"
+              >
+                Live Demo
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
